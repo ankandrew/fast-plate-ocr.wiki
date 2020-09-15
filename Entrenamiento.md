@@ -1,4 +1,3 @@
-## Entrenar
 
 Si no quieren utilizar los modelos entrenados que se encuentran en `models/`, pueden **entrenar de cero**. (O modificar el codigo para freezar los primeros layers y hacer **fine-tuning**).
 
