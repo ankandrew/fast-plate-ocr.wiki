@@ -68,12 +68,15 @@ optional arguments:
                         saved. If not specified, a new folder will be created
                         in cnn-ocr folder
   --epochs EPOCHS       Number of epochs to which model will be trained. Note
-                        that this will finish before if EarlyStopping doesn't
-
-  --cut-out             Aplicar cut out a las imagenes, adicionalmente al
-                        Augmentation normal
-  --blur                Aplicar motion blur a las imagenes, adicionalmente al
-                        Augmentation normal
-  --graficos            Guardar imagenes graficos de entrenamiento (loss,
-                        cat_acc, etc...)
+                        that this will finish before if Early Stopping doesn't
+                        see any improvement, (settings specified in train.py)
+  --cut-out             Apply black rectangles to plates for more robust learning
+  --blur                Apply Motion blur to simulate plate out-of-focus/in-movement
+  --graficos            Save statistics and graph of the different metrics, including LR
 ```
+
+### Example
+
+To train for 600 epochs with CutOut and MotionBlur, without dense layer, with `H=70`, `W=140` and showing stats/graphs:
+
+`python train.py --anotations results.txt --val-annotations results_val.txt --height 70 --width 140 --batch-size 128 --epochs 600 --cut-out --blur --graficos`
