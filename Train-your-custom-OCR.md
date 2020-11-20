@@ -1,0 +1,79 @@
+## Data Labeling
+
+All cropped plates images need to be place the training and validation folder accordingly. The structure is the following
+
+```
+├───train_val_set
+│   │   train_anotaciones.txt
+│   │   valid_anotaciones.txt
+│   │
+│   ├───train
+│   │       morning_10620_100.png
+│   │
+│   └───valid
+│           night_24618_10.png
+
+```
+
+*Here we just have one image for the training/vat set.*
+
+Once all images have been placed in their respective folder, we need to reference this plates by `filename` and specify their `ground truth plate text`. The .txt structure for train/val is the following:
+
+### Train
+
+```
+train_val_set/train/morning_10620_100.png	AD054JI
+```
+
+### Val
+
+```
+train_val_set/valid/night_24618_10.png	AD944PH
+```
+
+***Note**: path is relative to the root (cnn-ocr) folder and values are separated by '\t' (TAB)*
+
+You can use [this](https://github.com/ankandrew/Plate_Labeler/releases/tag/v2.0) C++ Qt basic GUI to label the plates. This structure will be automatically generated.
+
+## Training
+
+Once finished the labeling, everything is ready to train the model. You can adjust the following settings:
+
+```
+usage: train.py [-h] [--show-aug] [--modelo-cpu] [--dense]
+                [--annotations ANOTACIONES_PATH]
+                [--val-annotations VAL_ANOTACIONES_PATH] [--height HEIGHT]
+                [--width WIDTH] [--lr LR] [--batch-size BATCH_SIZE]
+                [--output-dir OUTPUT_PATH] [--epochs EPOCHS] [--cut-out]
+                [--blur] [--graficos]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --show-aug            Don't train, just visualize the DataAug settings
+  --modelo-cpu          CPU Model, replaces normal Conv. with DepthWise
+  --dense               Include dense layers, or directly feed features
+                        volume to the softmax layers (better w/o)
+  --annotations ANNOTATIONS_PATH
+                        Path to the training .txt previously generated
+  --val-annotations VAL_ANNOTATIONS_PATH
+                        Path to the val.txt previously generated
+  --height HEIGHT       Height to which training images will be resized
+  --width WIDTH         Width to which training images will be resized
+  --lr LR               Initial learning rate, default: 0.001
+  --batch-size BATCH_SIZE
+                        Batch-size, the bigger the faster will train
+                        Depends on your memory available
+  --output-dir OUTPUT_PATH
+                        (Optional) Folder path to which the model will be
+                        saved. If not specified, a new folder will be created
+                        in cnn-ocr folder
+  --epochs EPOCHS       Number of epochs to which model will be trained. Note
+                        that this will finish before if EarlyStopping doesn't
+
+  --cut-out             Aplicar cut out a las imagenes, adicionalmente al
+                        Augmentation normal
+  --blur                Aplicar motion blur a las imagenes, adicionalmente al
+                        Augmentation normal
+  --graficos            Guardar imagenes graficos de entrenamiento (loss,
+                        cat_acc, etc...)
+```
