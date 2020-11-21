@@ -1,6 +1,6 @@
 ## Data Labeling
 
-All cropped plates images need to be place the training and validation folder accordingly. The structure is the following
+All cropped plates images need to be placed the training and validation folder accordingly. The structure is the following
 
 ```
 ├───train_val_set
@@ -8,27 +8,31 @@ All cropped plates images need to be place the training and validation folder ac
 │   │   valid_anotaciones.txt
 │   │
 │   ├───train
-│   │       morning_10620_100.png
-│   │
+│   │       train_img_1.png
+│   │       train_img_2.png
+|   |
 │   └───valid
-│           night_24618_10.png
+│           val_img_1.png
+|           val_img_2.png
 
 ```
 
-*Here we just have one image for the training/vat set.*
+*Here we just have two images for the training/vat set.*
 
-Once all images have been placed in their respective folder, we need to reference this plates by `filename` and specify their `ground truth plate text`. The .txt structure for train/val is the following:
+Once all images have been placed in their respective folder, we need to reference these plates by *filename* and specify their *ground truth plate text*. The .txt structure for train/val is the following:
 
 ### Train
 
 ```
-train_val_set/train/morning_10620_100.png	AD054JI
+train_val_set/train/train_img_1.png	ABC123CD
+train_val_set/train/train_img_2.png	A107KPU
 ```
 
 ### Val
 
 ```
-train_val_set/valid/night_24618_10.png	AD944PH
+train_val_set/valid/val_img_1.png	ABC123
+train_val_set/valid/val_img_2.png	GFH349
 ```
 
 ***Note**: path is relative to the root (cnn-ocr) folder and values are separated by '\t' (TAB)*
