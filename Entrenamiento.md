@@ -39,9 +39,9 @@ optional arguments:
                         Path del .txt que contiene las anotaciones
   -v VAL_ANOTACIONES_PATH, --val-anotaciones VAL_ANOTACIONES_PATH
                         Path del .txt que contiene las anotaciones
-  -alt HEIGHT, --altura HEIGHT
+  --height
                         Alto de imagen a utilizar
-  -anc WIDTH, --ancho WIDTH
+  --width
                         Ancho de imagen a utilizar
   -lr LR, --learning-rate LR
                         Valor del learning rate
